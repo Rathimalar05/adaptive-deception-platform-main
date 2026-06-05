@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Session Replay</title>
+
+    <style>
+
+        body{
+            background:#111;
+            color:white;
+            font-family:Arial;
+            padding:30px;
+        }
+
+        .command{
+            color:#00ff88;
+            margin-top:20px;
+        }
+
+        .response{
+            margin-left:20px;
+            white-space:pre-wrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>Session Replay</h1>
+
+<h3>{{ session_id }}</h3>
+
+{% for cmd in commands %}
+
+<div class="command">
+
+$ {{ cmd.command }}
+
+</div>
+
+<div class="response">
+
+{{ cmd.response }}
+
+</div>
+
+{% endfor %}
+
+</body>
+
+</html>
